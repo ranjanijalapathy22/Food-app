@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cravio — Good Food. Good Mood.</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cravio: {
+              orange: '#FF5B00',
+              hover: '#E04F00',
+              soft: '#FFF1E8',
+              dark: '#1A1A1A',
+              muted: '#6B7280',
+              bg: '#F8F9FA'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-orange-100 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <button onclick="navigate('home')" class="flex items-center gap-2 focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-cravio-soft flex items-center justify-center text-cravio-orange">
+          <i data-lucide="chef-hat" class="w-6 h-6"></i>
+        </div>
+        <div class="text-left leading-none">
+          <span class="text-2xl font-extrabold text-cravio-orange tracking-tight">cravio.</span>
+          <p class="text-[10px] font-semibold text-gray-500 hidden sm:block">Good Food. Good Mood.</p>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-700">
+        <button onclick="navigate('home')" class="hover:text-cravio-orange transition">Home</button>
+        <button onclick="navigate('restaurants')" class="hover:text-cravio-orange transition">Restaurants</button>
+        <button onclick="navigate('search')" class="hover:text-cravio-orange transition">Search & Filter</button>
+        <button onclick="navigate('tracking')" class="hover:text-cravio-orange transition">Track Order</button>
+        <button onclick="navigate('login')" class="hover:text-cravio-orange transition">Login</button>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="navigate('cart')" class="relative p-2 rounded-full hover:bg-cravio-soft text-gray-700 transition" title="View Cart">
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          <span id="header-cart-badge" class="hidden absolute -top-0.5 -right-0.5 bg-cravio-orange text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button onclick="navigate('profile')" class="w-9 h-9 rounded-full overflow-hidden border-2 border-cravio-orange focus:outline-none" title="Profile">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="User Avatar" class="w-full h-full object-cover">
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 pb-24">
+
+    <!-- 1. HOME PAGE -->
+    <section id="screen-home" class="screen active">
+      <div class="bg-gradient-to-r from-[#FFF0E5] to-[#FFE2CC] rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm border border-orange-100">
+        <div class="max-w-lg text-center md:text-left">
+          <span class="inline-block bg-white text-cravio-orange text-xs font-bold px-3 py-1 rounded-full mb-3 shadow-sm">⚡ Fast Delivery • Top Rated</span>
+          <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-3">
+            Good food.<br /><span class="text-cravio-orange">Good mood.</span>
+          </h1>
+          <p class="text-gray-600 mb-6 text-sm md:text-base">Discover delicious food near you from the best local and international restaurants.</p>
+          <button onclick="navigate('restaurants')" class="bg-cravio-orange hover:bg-cravio-hover text-white font-bold px-6 py-3 rounded-full shadow-md inline-flex items-center gap-2 transition">
+            Explore Restaurants <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden border-4 border-white shadow-xl flex-shrink-0">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Delicious Burger" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <div onclick="navigate('search')" class="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 flex items-center gap-3 cursor-pointer hover:border-cravio-orange transition">
+          <i data-lucide="search" class="w-5 h-5 text-gray-400"></i>
+          <span class="text-gray-400 text-sm">Search for restaurants or dishes...</span>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-gray-900">Popular Categories</h2>
+          <button onclick="navigate('search')" class="text-xs font-bold text-cravio-orange hover:underline flex items-center gap-1">View all <i data-lucide="arrow-right" class="w-3 h-3"></i></button>
+        </div>
+        <div id="home-categories" class="grid grid-cols-3 sm:grid-cols-5 gap-3"></div>
+      </div>
+
+      <div class="mt-8">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-gray-900">Top Restaurants</h2>
+          <button onclick="navigate('restaurants')" class="text-xs font-bold text-cravio-orange hover:underline flex items-center gap-1">View all <i data-lucide="arrow-right" class="w-3 h-3"></i></button>
+        </div>
+        <div id="home-restaurants" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-white p-4 rounded-2xl text-center shadow-sm border border-orange-50">
+          <div class="w-10 h-10 bg-cravio-soft text-cravio-orange rounded-full flex items-center justify-center mx-auto mb-2"><i data-lucide="zap" class="w-5 h-5"></i></div>
+          <p class="text-xs font-bold">Fast Delivery</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl text-center shadow-sm border border-orange-50">
+          <div class="w-10 h-10 bg-cravio-soft text-cravio-orange rounded-full flex items-center justify-center mx-auto mb-2"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+          <p class="text-xs font-bold">Secure Payment</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl text-center shadow-sm border border-orange-50">
+          <div class="w-10 h-10 bg-cravio-soft text-cravio-orange rounded-full flex items-center justify-center mx-auto mb-2"><i data-lucide="star" class="w-5 h-5"></i></div>
+          <p class="text-xs font-bold">Top Rated</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl text-center shadow-sm border border-orange-50">
+          <div class="w-10 h-10 bg-cravio-soft text-cravio-orange rounded-full flex items-center justify-center mx-auto mb-2"><i data-lucide="headphones" class="w-5 h-5"></i></div>
+          <p class="text-xs font-bold">24/7 Support</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RESTAURANTS PAGE -->
+    <section id="screen-restaurants" class="screen">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-extrabold text-gray-900">Restaurants</h2>
+        <button onclick="navigate('search')" class="p-2 bg-white rounded-xl border border-gray-200 hover:border-cravio-orange">
+          <i data-lucide="sliders-horizontal" class="w-5 h-5 text-gray-700"></i>
+        </button>
+      </div>
+      <div class="relative mb-4">
+        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="restaurant-search-input" type="text" oninput="renderRestaurantsList()" placeholder="Search restaurants..." class="w-full bg-white border border-gray-200 rounded-2xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-cravio-orange">
+      </div>
+      <div id="restaurant-category-pills" class="flex gap-2 overflow-x-auto hide-scrollbar pb-2 mb-5"></div>
+      <div id="restaurants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 3. FOOD DETAILS PAGE -->
+    <section id="screen-food-details" class="screen">
+      <div class="max-w-xl mx-auto bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100">
+        <div class="relative h-64 sm:h-72 bg-gray-100">
+          <img id="detail-img" src="" alt="Food Item" class="w-full h-full object-cover">
+          <button onclick="navigate('restaurants')" class="absolute top-4 left-4 w-10 h-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow hover:bg-white transition">
+            <i data-lucide="arrow-left" class="w-5 h-5 text-gray-800"></i>
+          </button>
+          <button onclick="toggleFavorite(this)" class="absolute top-4 right-4 w-10 h-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow hover:bg-white transition">
+            <i data-lucide="heart" class="w-5 h-5 text-gray-600"></i>
+          </button>
+        </div>
+
+        <div class="p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2 id="detail-name" class="text-2xl font-extrabold text-gray-900">Margherita Pizza</h2>
+              <div class="flex items-center gap-1.5 text-sm text-gray-500 mt-1">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                <span id="detail-rating" class="font-bold text-gray-800">4.6</span>
+                <span id="detail-reviews">(8.2k reviews)</span>
+              </div>
+            </div>
+            <div class="text-2xl font-extrabold text-cravio-orange">₹<span id="detail-price">249</span></div>
+          </div>
+
+          <p id="detail-desc" class="text-gray-600 text-sm mt-4 leading-relaxed"></p>
+
+          <div class="mt-6">
+            <p class="text-sm font-bold text-gray-900 mb-2.5">Size</p>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button onclick="selectSize('Regular', 0)" data-size="Regular" class="size-btn py-2.5 rounded-xl border-2 border-cravio-orange bg-cravio-orange text-white text-sm font-bold transition">Regular</button>
+              <button onclick="selectSize('Medium', 100)" data-size="Medium" class="size-btn py-2.5 rounded-xl border-2 border-gray-200 text-gray-700 text-sm font-bold hover:border-cravio-orange transition">Medium (+₹100)</button>
+              <button onclick="selectSize('Large', 200)" data-size="Large" class="size-btn py-2.5 rounded-xl border-2 border-gray-200 text-gray-700 text-sm font-bold hover:border-cravio-orange transition">Large (+₹200)</button>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between">
+            <p class="text-sm font-bold text-gray-900">Quantity</p>
+            <div class="flex items-center gap-4 bg-gray-100 rounded-full px-3 py-1.5">
+              <button onclick="updateDetailQty(-1)" class="w-7 h-7 rounded-full bg-white shadow flex items-center justify-center font-bold text-gray-700 hover:bg-gray-50">-</button>
+              <span id="detail-qty" class="font-bold text-base w-4 text-center">1</span>
+              <button onclick="updateDetailQty(1)" class="w-7 h-7 rounded-full bg-white shadow flex items-center justify-center font-bold text-gray-700 hover:bg-gray-50">+</button>
+            </div>
+          </div>
+
+          <button onclick="addCurrentItemToCart()" class="w-full mt-7 bg-cravio-orange hover:bg-cravio-hover text-white font-bold py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition">
+            Add to Cart <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEARCH & FILTER PAGE -->
+    <section id="screen-search" class="screen">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-extrabold text-gray-900">Search & Filter</h2>
+        <button onclick="clearSearchFilters()" class="text-xs font-bold text-cravio-orange hover:underline">Clear All</button>
+      </div>
+      <div class="relative mb-5">
+        <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="global-search-input" type="text" oninput="renderSearchResults()" placeholder="Search for food, pizza, burger, biryani..." class="w-full bg-white border border-gray-200 rounded-2xl pl-11 pr-4 py-3.5 text-sm focus:outline-none focus:border-cravio-orange shadow-sm">
+      </div>
+      <div class="mb-4">
+        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Filter by</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="toggleFilterChip('veg')" id="chip-veg" class="px-4 py-2 rounded-full border border-gray-200 bg-white text-xs font-bold flex items-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span> Veg
+          </button>
+          <button onclick="toggleFilterChip('nonveg')" id="chip-nonveg" class="px-4 py-2 rounded-full border border-gray-200 bg-white text-xs font-bold flex items-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Non-Veg
+          </button>
+          <button onclick="toggleFilterChip('toprated')" id="chip-toprated" class="px-4 py-2 rounded-full border border-gray-200 bg-white text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i> Top Rated (4.5+)
+          </button>
+        </div>
+      </div>
+      <div id="search-results-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5"></div>
+    </section>
+
+    <!-- 5. SHOPPING CART PAGE -->
+    <section id="screen-cart" class="screen">
+      <div class="max-w-2xl mx-auto">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-2xl font-extrabold text-gray-900">Your Cart (<span id="cart-count-title">0</span>)</h2>
+          <button onclick="clearCart()" class="text-xs font-bold text-red-500 hover:underline">Clear All</button>
+        </div>
+        <div id="cart-items-container" class="space-y-3"></div>
+        <div id="cart-summary-card" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 mt-6">
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between text-gray-600">
+              <span>Subtotal</span>
+              <span class="font-semibold text-gray-900">₹<span id="cart-subtotal">0</span></span>
+            </div>
+            <div class="flex justify-between text-gray-600">
+              <span>Delivery Fee</span>
+              <span class="font-semibold text-gray-900">₹<span id="cart-delivery">40</span></span>
+            </div>
+            <div class="border-t border-dashed border-gray-200 pt-3 flex justify-between text-lg font-extrabold">
+              <span>Total</span>
+              <span class="text-cravio-orange">₹<span id="cart-total">0</span></span>
+            </div>
+          </div>
+          <button onclick="proceedToCheckout()" class="w-full mt-6 bg-cravio-orange hover:bg-cravio-hover text-white font-bold py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition">
+            Proceed to Checkout <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CHECKOUT PAGE -->
+    <section id="screen-checkout" class="screen">
+      <div class="max-w-2xl mx-auto">
+        <div class="flex items-center gap-3 mb-5">
+          <button onclick="navigate('cart')" class="p-2 bg-white rounded-full shadow-sm hover:bg-gray-50">
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
+          <h2 class="text-2xl font-extrabold text-gray-900">Checkout</h2>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 mb-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-gray-900">Delivery Address</h3>
+            <button onclick="showToast('Address editing modal would open here!')" class="text-xs font-bold text-cravio-orange hover:underline">Change</button>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-cravio-soft text-cravio-orange flex items-center justify-center flex-shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-gray-900">Ranjani Ijalapathy</p>
+              <p class="text-xs text-gray-500 mt-0.5">123, Green Park, Bengaluru - 560001</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 mb-6">
+          <h3 class="font-bold text-gray-900 mb-3">Payment Method</h3>
+          <div class="space-y-3">
+            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-gray-200 cursor-pointer hover:border-cravio-orange transition">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="payment" value="UPI" checked class="accent-cravio-orange w-4 h-4">
+                <span class="text-sm font-semibold">UPI (Google Pay, PhonePe)</span>
+              </div>
+              <i data-lucide="smartphone" class="w-4 h-4 text-gray-400"></i>
+            </label>
+            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-gray-200 cursor-pointer hover:border-cravio-orange transition">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="payment" value="Card" class="accent-cravio-orange w-4 h-4">
+                <span class="text-sm font-semibold">Credit / Debit Card</span>
+              </div>
+              <i data-lucide="credit-card" class="w-4 h-4 text-gray-400"></i>
+            </label>
+            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-gray-200 cursor-pointer hover:border-cravio-orange transition">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="payment" value="COD" class="accent-cravio-orange w-4 h-4">
+                <span class="text-sm font-semibold">Cash on Delivery</span>
+              </div>
+              <i data-lucide="banknote" class="w-4 h-4 text-gray-400"></i>
+            </label>
+          </div>
+        </div>
+
+        <button onclick="placeOrder()" class="w-full bg-cravio-orange hover:bg-cravio-hover text-white font-bold py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 text-base transition">
+          Place Order — ₹<span id="checkout-total">0</span> <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. ORDER TRACKING PAGE -->
+    <section id="screen-tracking" class="screen">
+      <div class="max-w-xl mx-auto bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100">
+        <div class="relative h-56 bg-[#1F2937] flex items-center justify-center p-6 text-center overflow-hidden">
+          <div class="absolute inset-0 opacity-20 tracking-grid-bg"></div>
+          <div class="relative z-10 flex flex-col items-center">
+            <div class="w-16 h-16 bg-cravio-orange rounded-full flex items-center justify-center shadow-lg animate-bounce">
+              <i data-lucide="bike" class="w-8 h-8 text-white"></i>
+            </div>
+            <p class="text-white/90 text-xs font-semibold mt-3 tracking-wide uppercase">Live Delivery Route</p>
+          </div>
+        </div>
+
+        <div class="p-6">
+          <div class="text-center mb-6">
+            <h2 class="text-xl font-extrabold text-gray-900">Your order is on the way!</h2>
+            <p class="text-cravio-orange font-bold text-lg mt-1">Arriving in 18 min</p>
+          </div>
+
+          <div class="flex items-center justify-between bg-gray-50 p-4 rounded-2xl border border-gray-100 mb-6">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80" alt="Delivery Partner" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow">
+              <div>
+                <p class="font-bold text-sm text-gray-900">Rohit Sharma</p>
+                <p class="text-xs text-gray-500">Your delivery partner</p>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="showToast('Calling Rohit Sharma...')" class="w-9 h-9 bg-white rounded-full shadow flex items-center justify-center text-gray-700 hover:text-cravio-orange">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+              </button>
+              <button onclick="showToast('Opening chat with Rohit Sharma...')" class="w-9 h-9 bg-cravio-orange rounded-full shadow flex items-center justify-center text-white">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between relative px-2">
+            <div class="absolute top-3.5 left-6 right-6 h-1 bg-gray-200 -z-0">
+              <div class="h-full bg-cravio-orange w-2/3 transition-all duration-500"></div>
+            </div>
+            <div class="relative z-10 flex flex-col items-center gap-1.5">
+              <div class="w-7 h-7 rounded-full bg-cravio-orange text-white flex items-center justify-center text-xs"><i data-lucide="check" class="w-4 h-4"></i></div>
+              <span class="text-[11px] font-bold text-gray-800">Placed</span>
+            </div>
+            <div class="relative z-10 flex flex-col items-center gap-1.5">
+              <div class="w-7 h-7 rounded-full bg-cravio-orange text-white flex items-center justify-center text-xs"><i data-lucide="check" class="w-4 h-4"></i></div>
+              <span class="text-[11px] font-bold text-gray-800">Preparing</span>
+            </div>
+            <div class="relative z-10 flex flex-col items-center gap-1.5">
+              <div class="w-7 h-7 rounded-full bg-cravio-orange text-white flex items-center justify-center text-xs"><i data-lucide="check" class="w-4 h-4"></i></div>
+              <span class="text-[11px] font-bold text-cravio-orange">On the way</span>
+            </div>
+            <div class="relative z-10 flex flex-col items-center gap-1.5">
+              <div class="w-7 h-7 rounded-full bg-gray-200 text-gray-400 flex items-center justify-center text-xs"><i data-lucide="home" class="w-3.5 h-3.5"></i></div>
+              <span class="text-[11px] font-semibold text-gray-400">Delivered</span>
+            </div>
+          </div>
+
+          <button onclick="navigate('home')" class="w-full mt-8 py-3 rounded-2xl border-2 border-gray-200 font-bold text-sm text-gray-700 hover:border-cravio-orange hover:text-cravio-orange transition">
+            Back to Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LOGIN / REGISTER PAGE -->
+    <section id="screen-login" class="screen">
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100 grid grid-cols-1 md:grid-cols-2">
+        <div class="bg-gradient-to-br from-cravio-orange to-[#FF8A00] p-8 text-white flex flex-col justify-between">
+          <div>
+            <span class="text-3xl font-extrabold tracking-tight">cravio.</span>
+            <h2 class="text-2xl font-bold mt-4 leading-snug">Order fresh food from your favorite places.</h2>
+            <p class="text-white/80 text-sm mt-2">Track orders live and enjoy exclusive discounts every day.</p>
+          </div>
+          <div class="mt-8 rounded-2xl overflow-hidden shadow-lg border-2 border-white/20">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=500&q=80" alt="Chef" class="w-full h-44 object-cover">
+          </div>
+        </div>
+
+        <div class="p-8">
+          <div class="flex bg-gray-100 rounded-xl p-1 mb-6">
+            <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 text-sm font-bold rounded-lg bg-white shadow text-cravio-orange transition">Login</button>
+            <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 text-sm font-bold rounded-lg text-gray-500 transition">Register</button>
+          </div>
+
+          <h3 id="auth-title" class="text-xl font-extrabold text-gray-900">Welcome Back!</h3>
+          <p id="auth-subtitle" class="text-xs text-gray-500 mb-5">Login to continue your food journey</p>
+
+          <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+            <div id="register-name-field" class="hidden">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Full Name</label>
+              <input type="text" placeholder="Your Name" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cravio-orange">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Email Address</label>
+              <input type="email" required placeholder="you@example.com" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cravio-orange">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Password</label>
+              <input type="password" required placeholder="••••••••" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cravio-orange">
+            </div>
+            <button type="submit" id="auth-submit-btn" class="w-full bg-cravio-orange hover:bg-cravio-hover text-white font-bold py-3 rounded-xl shadow-md transition">
+              Login →
+            </button>
+          </form>
+
+          <div class="my-5 flex items-center gap-3">
+            <div class="h-px bg-gray-200 flex-1"></div>
+            <span class="text-xs text-gray-400">or continue with</span>
+            <div class="h-px bg-gray-200 flex-1"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="navigate('home')" class="border border-gray-200 rounded-xl py-2.5 text-xs font-bold hover:bg-gray-50 transition">Google</button>
+            <button onclick="navigate('home')" class="border border-gray-200 rounded-xl py-2.5 text-xs font-bold hover:bg-gray-50 transition">Facebook</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ORDER CONFIRMATION PAGE -->
+    <section id="screen-confirmation" class="screen">
+      <div class="max-w-md mx-auto bg-white rounded-3xl p-8 text-center shadow-md border border-gray-100 mt-6">
+        <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-5">
+          <i data-lucide="check-circle-2" class="w-12 h-12"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold text-gray-900">Order Placed Successfully!</h2>
+        <p class="text-gray-500 text-sm mt-2">Your delicious food is being prepared and is on the way.</p>
+        <div class="bg-gray-50 rounded-2xl py-3 px-4 my-6 border border-gray-100 inline-block">
+          <span class="text-xs text-gray-500">Order ID:</span>
+          <span id="confirm-order-id" class="text-sm font-extrabold text-gray-900 ml-1">#CRV123456</span>
+        </div>
+        <div class="space-y-3">
+          <button onclick="navigate('tracking')" class="w-full bg-cravio-orange hover:bg-cravio-hover text-white font-bold py-3.5 rounded-2xl shadow-md transition">
+            Track Order →
+          </button>
+          <button onclick="navigate('home')" class="w-full border border-gray-200 hover:border-cravio-orange text-gray-700 font-bold py-3.5 rounded-2xl transition">
+            Back to Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PROFILE PAGE -->
+    <section id="screen-profile" class="screen">
+      <div class="max-w-xl mx-auto bg-white rounded-3xl p-6 shadow-md border border-gray-100">
+        <div class="flex items-center gap-4 pb-6 border-b border-gray-100">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Profile" class="w-16 h-16 rounded-full object-cover border-2 border-cravio-orange">
+          <div class="flex-1">
+            <h2 class="text-lg font-extrabold text-gray-900">Ranjani Ijalapathy</h2>
+            <p class="text-xs text-gray-500">ranjani@gmail.com</p>
+            <button onclick="showToast('Profile editor opened!')" class="mt-2 px-3 py-1 bg-cravio-soft text-cravio-orange text-xs font-bold rounded-full hover:bg-orange-100 transition">Edit Profile</button>
+          </div>
+        </div>
+
+        <div class="mt-4 space-y-1">
+          <button onclick="navigate('tracking')" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-gray-50 transition">
+            <div class="flex items-center gap-3"><i data-lucide="package" class="w-5 h-5 text-gray-500"></i><span class="text-sm font-semibold text-gray-800">My Orders</span></div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+          </button>
+          <button onclick="showToast('Saved Address: 123 Green Park, Bengaluru')" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-gray-50 transition">
+            <div class="flex items-center gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-gray-500"></i><span class="text-sm font-semibold text-gray-800">My Addresses</span></div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+          </button>
+          <button onclick="showToast('Saved Payments: UPI, Credit/Debit Card')" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-gray-50 transition">
+            <div class="flex items-center gap-3"><i data-lucide="wallet" class="w-5 h-5 text-gray-500"></i><span class="text-sm font-semibold text-gray-800">Payment Methods</span></div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+          </button>
+          <button onclick="showToast('Active Coupon: CRAVIO50 (50% off)')" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-gray-50 transition">
+            <div class="flex items-center gap-3"><i data-lucide="tag" class="w-5 h-5 text-gray-500"></i><span class="text-sm font-semibold text-gray-800">Offers & Coupons</span></div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+          </button>
+          <button onclick="showToast('24/7 Support: support@cravio.com')" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-gray-50 transition">
+            <div class="flex items-center gap-3"><i data-lucide="help-circle" class="w-5 h-5 text-gray-500"></i><span class="text-sm font-semibold text-gray-800">Help & Support</span></div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+          </button>
+          <button onclick="navigate('login')" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-red-50 transition mt-2">
+            <div class="flex items-center gap-3 text-red-500"><i data-lucide="log-out" class="w-5 h-5"></i><span class="text-sm font-bold">Logout</span></div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-red-400"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 py-2.5 flex items-center justify-between z-50 shadow-lg">
+    <button onclick="navigate('home')" class="flex flex-col items-center gap-1 text-gray-500 hover:text-cravio-orange">
+      <i data-lucide="home" class="w-5 h-5"></i><span class="text-[10px] font-bold">Home</span>
+    </button>
+    <button onclick="navigate('search')" class="flex flex-col items-center gap-1 text-gray-500 hover:text-cravio-orange">
+      <i data-lucide="search" class="w-5 h-5"></i><span class="text-[10px] font-bold">Search</span>
+    </button>
+    <button onclick="navigate('cart')" class="relative flex flex-col items-center gap-1 text-gray-500 hover:text-cravio-orange">
+      <i data-lucide="shopping-bag" class="w-5 h-5"></i><span class="text-[10px] font-bold">Cart</span>
+      <span id="mobile-cart-badge" class="hidden absolute -top-1 right-1 bg-cravio-orange text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+    </button>
+    <button onclick="navigate('tracking')" class="flex flex-col items-center gap-1 text-gray-500 hover:text-cravio-orange">
+      <i data-lucide="map" class="w-5 h-5"></i><span class="text-[10px] font-bold">Orders</span>
+    </button>
+    <button onclick="navigate('profile')" class="flex flex-col items-center gap-1 text-gray-500 hover:text-cravio-orange">
+      <i data-lucide="user" class="w-5 h-5"></i><span class="text-[10px] font-bold">Profile</span>
+    </button>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-20 md:bottom-8 right-4 bg-gray-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-semibold transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+    <span id="toast-msg">Added to cart!</span>
+  </div>
+
+  <!-- Scripts (order matters: data.js first, then app.js) -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
