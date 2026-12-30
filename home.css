@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cravio — Good Food. Good Mood.</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Home Page CSS -->
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <i data-lucide="chef-hat"></i>
+        </div>
+        <span>cravio.</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="restaurants.html">Restaurants</a>
+        <a href="search.html">Offers</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="icon-btn" title="Shopping Cart">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <a href="profile.html" class="avatar-btn" title="Profile">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Profile" />
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="badge">⚡ Fast Delivery • Top Rated</span>
+        <h1>Good food.<br /><span>Good mood.</span></h1>
+        <p>Discover delicious food near you from the best local and international restaurants.</p>
+        <a href="restaurants.html" class="btn-primary">
+          Explore Restaurants <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Fresh Burger" />
+      </div>
+    </section>
+
+    <!-- SEARCH BAR -->
+    <section class="search-section">
+      <form id="home-search-form" class="search-bar">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="home-search-input" placeholder="Search for restaurants or dishes..." />
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+    </section>
+
+    <!-- POPULAR CATEGORIES -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Popular Categories</h2>
+        <a href="restaurants.html" class="view-all">View all <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="categories-grid" id="categories-grid">
+        <!-- Rendered by js/home.js -->
+      </div>
+    </section>
+
+    <!-- TOP RESTAURANTS -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Top Restaurants</h2>
+        <a href="restaurants.html" class="view-all">View all <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="restaurants-grid" id="top-restaurants-grid">
+        <!-- Rendered by js/home.js -->
+      </div>
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <section class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="zap"></i></div>
+        <h3>Fast Delivery</h3>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+        <h3>Secure Payment</h3>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="star"></i></div>
+        <h3>Top Rated</h3>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="headphones"></i></div>
+        <h3>24/7 Support</h3>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav">
+    <a href="index.html" class="active"><i data-lucide="home"></i><span>Home</span></a>
+    <a href="search.html"><i data-lucide="search"></i><span>Search</span></a>
+    <a href="tracking.html"><i data-lucide="package"></i><span>Orders</span></a>
+    <a href="profile.html"><i data-lucide="user"></i><span>Profile</span></a>
+  </nav>
+
+  <!-- Home Page JS -->
+  <script src="js/home.js"></script>
+</body>
+</html>
